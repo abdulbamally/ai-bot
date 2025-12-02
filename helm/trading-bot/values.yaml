@@ -1,0 +1,65 @@
+replicaCount: 2
+
+image:
+  repository: trading-bot
+  pullPolicy: IfNotPresent
+
+apiGateway:
+  enabled: true
+  replicaCount: 2
+  image:
+    repository: trading-bot/api-gateway
+    tag: latest
+  service:
+    type: LoadBalancer
+    port: 80
+
+auth:
+  enabled: true
+  replicaCount: 2
+  image:
+    repository: trading-bot/auth
+    tag: latest
+
+marketIngest:
+  enabled: true
+  replicaCount: 1
+  image:
+    repository: trading-bot/market-ingest
+    tag: latest
+
+agents:
+  enabled: true
+  replicaCount: 2
+  image:
+    repository: trading-bot/agents
+    tag: latest
+
+mt5Bridge:
+  enabled: true
+  replicaCount: 1
+  image:
+    repository: trading-bot/mt5-bridge
+    tag: latest
+
+modelServer:
+  enabled: true
+  replicaCount: 2
+  image:
+    repository: trading-bot/model-server
+    tag: latest
+
+resources:
+  requests:
+    memory: "256Mi"
+    cpu: "100m"
+  limits:
+    memory: "512Mi"
+    cpu: "500m"
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 80
+

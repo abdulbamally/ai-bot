@@ -1,0 +1,29 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'api-gateway'
+    static_configs:
+      - targets: ['api-gateway:8000']
+  
+  - job_name: 'auth'
+    static_configs:
+      - targets: ['auth:8001']
+  
+  - job_name: 'market-ingest'
+    static_configs:
+      - targets: ['market-ingest:8002']
+  
+  - job_name: 'agents'
+    static_configs:
+      - targets: ['agents:8003']
+  
+  - job_name: 'mt5-bridge'
+    static_configs:
+      - targets: ['mt5-bridge:8006']
+  
+  - job_name: 'model-server'
+    static_configs:
+      - targets: ['model-server:8007']
+

@@ -1,0 +1,40 @@
+{
+  "dashboard": {
+    "title": "AI Trading Bot Dashboard",
+    "panels": [
+      {
+        "title": "Agent Votes Throughput",
+        "targets": [
+          {
+            "expr": "rate(agent_votes_total[5m])"
+          }
+        ]
+      },
+      {
+        "title": "Decision Cycles",
+        "targets": [
+          {
+            "expr": "rate(decision_cycles_total[5m])"
+          }
+        ]
+      },
+      {
+        "title": "Trade Execution Success Rate",
+        "targets": [
+          {
+            "expr": "rate(trades_success_total[5m]) / rate(trades_total[5m])"
+          }
+        ]
+      },
+      {
+        "title": "Kafka Lag",
+        "targets": [
+          {
+            "expr": "kafka_consumer_lag_sum"
+          }
+        ]
+      }
+    ]
+  }
+}
+
